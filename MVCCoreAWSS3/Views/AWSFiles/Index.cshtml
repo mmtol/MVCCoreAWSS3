@@ -1,0 +1,28 @@
+﻿@model List<string>
+
+<h1>Files Bucket</h1>
+
+<a asp-controller="AWSFiles" asp-action="Upload">Upload</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            @foreach (string file in Model)
+            {
+                <tr>
+                    <td><img src="https://bucket-core-mmt.s3.us-east-1.amazonaws.com/@file" style="width:100px" /></td>
+                    <td><a asp-controller="AWSFiles" asp-action="Delete">Delete</a></td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<h2>@TempData["code"]</h2>

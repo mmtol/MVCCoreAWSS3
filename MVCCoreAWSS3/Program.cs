@@ -1,7 +1,15 @@
+using Amazon.S3;
+using MVCCoreAWSS3.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddTransient<ServiceStorageS3>();
+
+//las dependencias de amazon no se realizan con transiente ni con singleton
+builder.Services.AddAWSService<IAmazonS3>();
 
 var app = builder.Build();
 

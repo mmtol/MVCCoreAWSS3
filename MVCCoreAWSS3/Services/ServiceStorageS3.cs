@@ -39,5 +39,16 @@ namespace MVCCoreAWSS3.Services
         {
             DeleteObjectResponse response = await client.DeleteObjectAsync(bucket, name);
         }
+
+        //recuperar todos los ficheros
+        //debemos indicar la version aunque no haya
+        public async Task<List<string>> GetFilesAsync()
+        {
+            ListVersionsResponse response = await client.ListVersionsAsync(bucket);
+            //extraemos las keys (filename)
+            //por defecto nos devuelve la ultima
+            List<string> files = response.Versions.Select(x => x.Key).ToList();
+            return files;
+        }
     }
 }
